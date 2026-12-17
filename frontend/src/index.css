@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --focus-ring: 3px solid #ffb703;
+}
+
+*:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.high-contrast {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+.high-contrast body,
+.high-contrast main,
+.high-contrast section,
+.high-contrast input,
+.high-contrast select,
+.high-contrast textarea,
+.high-contrast details,
+.high-contrast [role="log"] {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+.high-contrast a { color: #ffeb3b !important; }
+.high-contrast button,
+.high-contrast input,
+.high-contrast select,
+.high-contrast textarea { border: 2px solid #fff; }
+
+.large-text {
+  font-size: 1.25rem;
+}
+
+.reduced-motion * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #fff;
+  color: #000;
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
