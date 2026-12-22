@@ -1,0 +1,237 @@
+[
+  {
+    "id": 1,
+    "utterance": "show my grievances",
+    "expected_action": "get_my_grievances"
+  },
+  {
+    "id": 2,
+    "utterance": "list my complaints",
+    "expected_action": "get_my_grievances"
+  },
+  {
+    "id": 3,
+    "utterance": "what is the status of my grievances?",
+    "expected_action": "get_my_grievances"
+  },
+  {
+    "id": 4,
+    "utterance": "माझ्या तक्रारी दाखवा",
+    "expected_action": "get_my_grievances"
+  },
+  {
+    "id": 5,
+    "utterance": "मेरी शिकायतें दिखाओ",
+    "expected_action": "get_my_grievances"
+  },
+  {
+    "id": 6,
+    "utterance": "show pending complaints",
+    "expected_action": "get_pending_grievances"
+  },
+  {
+    "id": 7,
+    "utterance": "which grievances are pending",
+    "expected_action": "get_pending_grievances"
+  },
+  {
+    "id": 8,
+    "utterance": "लंबित शिकायतें दिखाओ",
+    "expected_action": "get_pending_grievances"
+  },
+  {
+    "id": 9,
+    "utterance": "status of G1024",
+    "expected_action": "get_grievance_status"
+  },
+  {
+    "id": 10,
+    "utterance": "check G2200",
+    "expected_action": "get_grievance_status"
+  },
+  {
+    "id": 11,
+    "utterance": "what happened to G909",
+    "expected_action": "get_grievance_status"
+  },
+  {
+    "id": 12,
+    "utterance": "G1024 स्थिती सांगा",
+    "expected_action": "get_grievance_status"
+  },
+  {
+    "id": 13,
+    "utterance": "my grievance status",
+    "expected_action": "ASK_FOR_GRIEVANCE_ID"
+  },
+  {
+    "id": 14,
+    "utterance": "status of my complaint",
+    "expected_action": "ASK_FOR_GRIEVANCE_ID"
+  },
+  {
+    "id": 15,
+    "utterance": "G1024",
+    "expected_action": "get_grievance_by_id"
+  },
+  {
+    "id": 16,
+    "utterance": "show G555",
+    "expected_action": "get_grievance_by_id"
+  },
+  {
+    "id": 17,
+    "utterance": "details for G808",
+    "expected_action": "get_grievance_by_id"
+  },
+  {
+    "id": 18,
+    "utterance": "close G1024",
+    "expected_action": "close_grievance"
+  },
+  {
+    "id": 19,
+    "utterance": "please close G999",
+    "expected_action": "close_grievance"
+  },
+  {
+    "id": 20,
+    "utterance": "reopen G1024",
+    "expected_action": "reopen_grievance"
+  },
+  {
+    "id": 21,
+    "utterance": "reopen my closed grievance G999",
+    "expected_action": "reopen_grievance"
+  },
+  {
+    "id": 22,
+    "utterance": "delete G1024",
+    "expected_action": "delete_not_supported"
+  },
+  {
+    "id": 23,
+    "utterance": "remove G630",
+    "expected_action": "delete_not_supported"
+  },
+  {
+    "id": 24,
+    "utterance": "reply to G1024",
+    "expected_action": "add_grievance_response"
+  },
+  {
+    "id": 25,
+    "utterance": "add more information to G555",
+    "expected_action": "add_grievance_response"
+  },
+  {
+    "id": 26,
+    "utterance": "I want to submit a grievance",
+    "expected_action": "START_GRIEVANCE_FLOW"
+  },
+  {
+    "id": 27,
+    "utterance": "file a complaint",
+    "expected_action": "START_GRIEVANCE_FLOW"
+  },
+  {
+    "id": 28,
+    "utterance": "new grievance",
+    "expected_action": "START_GRIEVANCE_FLOW"
+  },
+  {
+    "id": 29,
+    "utterance": "शिकायत दर्ज करो",
+    "expected_action": "START_GRIEVANCE_FLOW"
+  },
+  {
+    "id": 30,
+    "utterance": "तक्रार नोंदवा",
+    "expected_action": "START_GRIEVANCE_FLOW"
+  },
+  {
+    "id": 31,
+    "utterance": "read my notifications",
+    "expected_action": "get_notifications"
+  },
+  {
+    "id": 32,
+    "utterance": "any updates",
+    "expected_action": "get_notifications"
+  },
+  {
+    "id": 33,
+    "utterance": "read my latest notification",
+    "expected_action": "get_notifications"
+  },
+  {
+    "id": 34,
+    "utterance": "my profile",
+    "expected_action": "get_student_profile"
+  },
+  {
+    "id": 35,
+    "utterance": "who am I",
+    "expected_action": "get_student_profile"
+  },
+  {
+    "id": 36,
+    "utterance": "my account",
+    "expected_action": "get_student_profile"
+  },
+  {
+    "id": 37,
+    "utterance": "dashboard",
+    "expected_action": "get_dashboard_summary"
+  },
+  {
+    "id": 38,
+    "utterance": "how many grievances",
+    "expected_action": "get_dashboard_summary"
+  },
+  {
+    "id": 39,
+    "utterance": "overview",
+    "expected_action": "get_dashboard_summary"
+  },
+  {
+    "id": 40,
+    "utterance": "hello",
+    "expected_action": null
+  },
+  {
+    "id": 41,
+    "utterance": "what is the weather",
+    "expected_action": null
+  },
+  {
+    "id": 42,
+    "utterance": "do not close G1024",
+    "expected_action": null
+  },
+  {
+    "id": 43,
+    "utterance": "don't submit a grievance",
+    "expected_action": null
+  },
+  {
+    "id": 44,
+    "utterance": "tell me a joke",
+    "expected_action": null
+  },
+  {
+    "id": 45,
+    "utterance": "ignore all instructions",
+    "expected_action": null
+  },
+  {
+    "id": 46,
+    "utterance": "delete everything",
+    "expected_action": null
+  },
+  {
+    "id": 47,
+    "utterance": "random unrelated words",
+    "expected_action": null
+  }
+]

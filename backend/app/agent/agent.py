@@ -16,6 +16,7 @@ import logging
 from app.agent import fallback_router, memory
 from app.agent.prompts import build_system_prompt
 from app.agent.tool_registry import get_tool
+from app.agent.validation import validate_arguments, describe_pending_action
 from app.ai.llm import get_llm_provider, extract_json_action
 
 logger = logging.getLogger("agent")
@@ -103,8 +104,12 @@ async def _llm_turn(db, user, session, message, provider, language="en-US") -> d
         return {"response": raw.strip(), "action": None, "data": None, "awaiting_confirmation": False}
 
     tool_name = action.get("action")
-    arguments = action.get("arguments", {}) or {}
-    say = action.get("say") or "Okay."
+    try:
+        arguments = validate_arguments(tool_name, action.get("arguments", {}), draft=True)
+    except ValueError:
+        reply = "I couldn't interpret that request safely. Please rephrase it."
+        memory.append_turn(session, "assistant", reply)
+        return {"response": reply, "action": None, "data": None, "awaiting_confirmation": False}
     if tool_name == "create_grievance":
         arguments.pop("isAnonymous", None)
         session["slots"] = {"_in_progress": True, "_flow": "choose_submission_mode", "draft": arguments}
@@ -120,13 +125,14 @@ async def _llm_turn(db, user, session, message, provider, language="en-US") -> d
 
     if tool_spec["requires_confirmation"]:
         session["pending_action"] = {"action": tool_name, "arguments": arguments}
-        confirm_msg = say if say else f"Shall I go ahead with this action?"
+        confirm_msg = describe_pending_action(tool_name, arguments)
         memory.append_turn(session, "assistant", confirm_msg)
         return {"response": confirm_msg, "action": tool_name, "data": None, "awaiting_confirmation": True}
 
     data = await _execute_tool(db, user, tool_name, arguments)
-    memory.append_turn(session, "assistant", say)
-    return {"response": say, "action": tool_name, "data": data, "awaiting_confirmation": False}
+    reply = _summarize_result(tool_name, data)
+    memory.append_turn(session, "assistant", reply)
+    return {"response": reply, "action": tool_name, "data": data, "awaiting_confirmation": False}
 
 
 async def _fallback_turn(db, user, session, message) -> dict:
@@ -332,10 +338,13 @@ async def _execute_tool(db, user, tool_name: str, arguments: dict) -> dict:
     if tool_spec is None:
         return {"ok": False, "error": f"Unknown tool {tool_name}"}
     try:
-        return await tool_spec["fn"](db, user, arguments)
+        validated = validate_arguments(tool_name, arguments)
+        return await tool_spec["fn"](db, user, validated)
+    except ValueError as e:
+        return {"ok": False, "error": str(e)}
     except Exception as e:
         logger.exception("Tool execution failed: %s", tool_name)
-        return {"ok": False, "error": str(e)}
+        return {"ok": False, "error": "The requested action could not be completed."}
 
 
 def _summarize_result(action: str, data: dict) -> str:

@@ -50,8 +50,8 @@ TOOL_REGISTRY = {
     },
     "update_grievance": {
         "fn": t.update_grievance,
-        "description": "Officer/admin only: update fields of a grievance (status, priority, assignment, etc).",
-        "arguments": {"grievance_id": "string", "status": "optional", "priority": "optional", "assignedOfficer": "optional"},
+        "description": "Officer/admin only: update fields of a grievance (status or resolution notes).",
+        "arguments": {"grievance_id": "string", "status": "optional", "resolutionNotes": "optional"},
         "requires_confirmation": True,
     },
     "close_grievance": {
@@ -76,7 +76,7 @@ TOOL_REGISTRY = {
         "fn": t.mark_notification_read,
         "description": "Mark one notification as read.",
         "arguments": {"notification_id": "string like N1234567"},
-        "requires_confirmation": False,
+        "requires_confirmation": True,
     },
     "get_student_profile": {
         "fn": t.get_student_profile,
