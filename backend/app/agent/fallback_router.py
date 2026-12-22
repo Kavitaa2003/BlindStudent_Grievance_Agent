@@ -30,16 +30,15 @@ CATEGORY_KEYWORDS = {
 
 
 def is_confirmation(text: str) -> bool | None:
-    t = text.strip().lower()
-    if t in {"हाँ", "हां", "जी हाँ", "ठीक है", "कर दो", "हो", "होय", "बरं", "करा", "होय करा"}:
-        return True
-    if t in {"नहीं", "नही", "रद्द करो", "नको", "नाही", "थांबा", "रद्द"}:
+    """Only an unambiguous affirmative may approve a pending action."""
+    t = re.sub(r"\s+", " ", text.strip().lower().replace("’", "'")).strip(" .!?")
+    positive = CONFIRM_WORDS | {"yes please", "yes go ahead", "yes submit it",
+        "हाँ", "हां", "जी हाँ", "ठीक है", "कर दो", "हो", "होय", "बरं", "करा", "होय करा"}
+    negative = DENY_WORDS | {"no thanks", "please cancel", "not now",
+        "नहीं", "नही", "रद्द करो", "नको", "नाही", "थांबा", "रद्द"}
+    if t in negative or re.search(r"\b(no|not|never|cancel|stop|don't|do not)\b", t):
         return False
-    if any(t == w or t.startswith(w + " ") for w in CONFIRM_WORDS):
-        return True
-    if any(t == w or t.startswith(w + " ") for w in DENY_WORDS):
-        return False
-    return None
+    return True if t in positive else None
 
 
 def extract_grievance_id(text: str) -> str | None:
@@ -121,6 +120,10 @@ def route(text: str) -> dict | None:
     if any(phrase in text for phrase in ("स्थिति बताओ", "हाल बताओ", "स्थिती सांगा", "काय स्थिती")):
         t += " status check update on"
 
+    # Decline explicitly negated mutations instead of interpreting them as commands.
+    if re.search(r"\b(?:do not|don\x27t|never)\s+(?:close|reopen|delete|submit|file|create|add|raise)\b", t):
+        return None
+
     # Handle the student's own grievance-list intent deterministically,
     # before generic status/ID matching and independently of Ollama output.
     normalized = re.sub(r"[^a-z0-9' ]+", " ", t)
@@ -146,11 +149,11 @@ def route(text: str) -> dict | None:
     if not grievance_id and any(p in t for p in ["status of my grievance", "status of my complaint", "my grievance status", "my complaint status"]):
         return {"action": "ASK_FOR_GRIEVANCE_ID", "arguments": {}}
 
-    if grievance_id and any(p in t for p in ["close"]):
-        return {"action": "close_grievance", "arguments": {"grievance_id": grievance_id}}
-
-    if grievance_id and any(p in t for p in ["reopen"]):
+    if grievance_id and re.search(r"\breopen\b", t):
         return {"action": "reopen_grievance", "arguments": {"grievance_id": grievance_id}}
+
+    if grievance_id and re.search(r"\bclose\b", t):
+        return {"action": "close_grievance", "arguments": {"grievance_id": grievance_id}}
 
     if grievance_id and any(p in t for p in ["delete", "remove"]):
         return {"action": "delete_not_supported", "arguments": {"grievance_id": grievance_id}}
